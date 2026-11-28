@@ -9,12 +9,14 @@ p.disclaimer{color:#6f7f95;font-size:12.5px;margin:2px 0 10px}
 .nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 .controls{max-width:620px;margin:0 auto 12px;display:flex;flex-direction:column;gap:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#9fb0c4}
-select{background:#1e242d;color:#e8ecf2;border:1px solid #3a4554;border-radius:6px;padding:5px 8px;max-width:420px}
+select{background:#1e242d;color:#e8ecf2;border:1px solid #3a4554;border-radius:6px;padding:5px 8px;
+flex:1 1 220px;min-width:200px;max-width:320px}
 input[type=search]{background:#1e242d;color:#e8ecf2;border:1px solid #3a4554;border-radius:6px;
-padding:5px 8px;width:230px;outline:none}
+padding:5px 8px;width:180px;flex:0 0 auto;outline:none}
 input[type=search]:focus{border-color:#4c7bd4}
 input[type=search]::-webkit-search-cancel-button{filter:invert(.7)}
 .btn{background:#1e242d;color:#cfd9e8;border:1px solid #3a4554;border-radius:6px;padding:4px 9px;cursor:pointer}
+a.btn{text-decoration:none;display:inline-block}
 .btn:hover{border-color:#5d8fd1}
 .btn.on{background:#2f4e78;border-color:#5d8fd1;color:#fff}
 .rwr-model{width:min(64vw,560px);height:min(64vw,560px);margin:0 auto;position:relative;background:#141920;border-radius:12px}
@@ -27,6 +29,7 @@ input[type=search]::-webkit-search-cancel-button{filter:invert(.7)}
   <button type="button" class="btn" id="next">下一把 →</button>
   <input id="wq" type="search" placeholder="搜索编号或名称（回车跳到第一把）">
   <select id="wpick"></select>
+  <a class="btn" id="toindex" href="index.html">← 首页</a>
 </div>
 <h1 id="title">加载中</h1>
 <p class="sub" id="sub"></p>
@@ -53,6 +56,7 @@ window.WEAPON_CN = {"1": "柯尔特左轮", "2": "M1911", "3": "M9", "4": "蟒�
   // 游戏比例下「1 体素 = 多少屏幕像素」（900px 高画布基准）；
   // 取「士兵 58 体素 ≈ 150px」（按钮提示值）：2.6px/体素；同比例下机甲/无人机各自变大变小
   var K_GAME_PX_PER_VOXEL = 2.6;
+
   var CSS = [
     '.rwr-view{position:relative;width:100%;max-width:520px;margin:0 auto;font:12px/1.4 system-ui,"Microsoft YaHei",sans-serif;color:#cfd6e4}',
     /* 游戏比例：不再缩容器，改为按「1 体素 = 1 屏幕像素」摆相机 */
@@ -1206,6 +1210,10 @@ window.WEAPON_CN = {"1": "柯尔特左轮", "2": "M1911", "3": "M9", "4": "蟒�
       var sizeScale = 0.5 + (gfx.voxelSizeAdjust != null ? gfx.voxelSizeAdjust : 0.5);
       if (this._voxelStep > 1) sizeScale *= 0.75;
       var ps = (this.canvas.height / 170) * (this._voxelStep || 1);
+      if (this.voxelLock && this._lockK <= 0 && this.dist > 0) {
+        var _b0 = (this.canvas.height / 170) * (this._voxelStep || 1) * sizeScale;
+        this._lockK = _b0 * this.dist;
+      }
       if (this.voxelLock && this._lockK > 0 && this.dist > 0) {
         ps = Math.max(0.05, Math.min(24, (this._lockK / this.dist) / sizeScale));
       }
